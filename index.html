@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDFRectify</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1 data-i18n="appName">PDFRectify</h1>
+        <p data-i18n="tagline">Select the four corners of a PDF page or image to correct perspective distortion.</p>
+      </div>
+      <div class="top-actions">
+        <label class="file-button">
+          <input id="fileInput" type="file" accept="application/pdf,image/*" />
+          <span data-i18n="selectFile">Select PDF/Image</span>
+        </label>
+        <button id="exportButton" class="primary" disabled data-i18n="exportPdf">Export PDF</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Correction settings" data-i18n-aria-label="settingsAria">
+        <section class="panel">
+          <h2 data-i18n="pagePanel">Page</h2>
+          <div class="pager">
+            <button id="prevPage" title="Previous page" data-i18n-title="prevPage" disabled>&lt;</button>
+            <span id="pageStatus" data-i18n="notLoaded">Not loaded</span>
+            <button id="nextPage" title="Next page" data-i18n-title="nextPage" disabled>&gt;</button>
+          </div>
+          <button id="applyAllButton" disabled data-i18n="applyAll">Apply current corners to all pages</button>
+        </section>
+
+        <section class="panel">
+          <h2 data-i18n="outputPanel">Output</h2>
+          <label class="field">
+            <span data-i18n="resolution">Resolution</span>
+            <select id="qualitySelect">
+              <option value="1" data-i18n="qualityStandard">Standard</option>
+              <option value="1.5" data-i18n="qualityFine">Fine</option>
+              <option value="2" selected data-i18n="qualityBest">Best</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="background">Background</span>
+            <select id="backgroundSelect">
+              <option value="#ffffff" selected data-i18n="bgWhite">White</option>
+              <option value="#f8fafc" data-i18n="bgLightGray">Light gray</option>
+              <option value="#000000" data-i18n="bgBlack">Black</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="panel status-panel">
+          <h2 data-i18n="statusPanel">Status</h2>
+          <p id="statusText" data-i18n="initialStatus">Select a PDF or image.</p>
+        </section>
+
+        <section class="panel local-panel">
+          <h2 data-i18n="localPanel">Local processing</h2>
+          <p data-i18n="localProcessing">Files are not uploaded. Loading, correction, and PDF generation all happen in your browser.</p>
+        </section>
+      </aside>
+
+      <section class="workspace" aria-label="Editor" data-i18n-aria-label="editorAria">
+        <div class="canvas-stage" id="stage">
+          <canvas id="sourceCanvas"></canvas>
+          <svg id="cornerOverlay" class="overlay" aria-hidden="true">
+            <polygon id="selectionPolygon" points=""></polygon>
+            <line id="edgeTop" class="edge" />
+            <line id="edgeRight" class="edge" />
+            <line id="edgeBottom" class="edge" />
+            <line id="edgeLeft" class="edge" />
+            <circle class="handle" data-corner="tl" r="11" />
+            <circle class="handle" data-corner="tr" r="11" />
+            <circle class="handle" data-corner="br" r="11" />
+            <circle class="handle" data-corner="bl" r="11" />
+          </svg>
+          <div id="emptyState" class="empty-state">
+            <strong data-i18n="dropTitle">Drag and drop a PDF/image</strong>
+            <span data-i18n="dropHelp">Or select one from the button above, then move the white handles to the four document corners.</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="preview-pane" aria-label="Corrected preview" data-i18n-aria-label="previewAria">
+        <section class="panel preview-panel">
+          <div class="panel-title-row">
+            <h2 data-i18n="previewPanel">Preview</h2>
+            <button id="previewButton" disabled data-i18n="refresh">Refresh</button>
+          </div>
+          <canvas id="previewCanvas"></canvas>
+        </section>
+      </aside>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
